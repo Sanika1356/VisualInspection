@@ -219,6 +219,6 @@ This is a separate project from our Round 1 Manufacturing Manual Assistant. No R
 ## Security notes
 
 - Keep `.env` and real secrets out of Git.
-- `DEBUG` and the default `SECRET_KEY` are for local demonstration only. Change them before any real deployment.
+- The Django secret key and debug flag are read from the environment. For any real deployment, set `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=False` and `DJANGO_ALLOWED_HOSTS`. With debug off and no secret key, the app refuses to start.
 - Uploaded images are served only through the permission-checked image API.
 - Invalid uploads are not stored on disk.
